@@ -1,7 +1,23 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
-- Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
-- Lỗi thường gặp ở ảnh AI:
-- So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+- **Model / công cụ:** OpenAI ImageGen (theo ghi chú trong [ai_images/prompts.txt](../ai_images/prompts.txt)).
+- **Prompt (ghi các prompt đã dùng):**
+  - *Khung prompt chung cho cả 20 ảnh:* `Generate one photorealistic 16:9 landscape image. It is a standalone forward-facing windshield-level dashcam frame from inside a stationary or slowly moving car on a Vietnamese street. Unposed candid documentary road image, believable anatomy, realistic shadows, coherent road perspective. A very narrow strip of the camera car hood can be visible. No overlay, timestamp, text caption, split panels, or watermarks.`
+  - `G1` (`g1_ref_01`–`g1_ref_04` · Học sinh xuất hiện từ sau xe buýt đang đỗ): Bối cảnh đường/cổng trường ở Huế, Hải Phòng, Đà Nẵng và thị trấn nhỏ; xe buýt/xe đưa đón học sinh (`minibus`/`bus`) đỗ sát lề, học sinh mặc đồng phục đeo ba lô bước ra/ló một phần từ phía sau hoặc đầu xe tại vạch qua đường (chi tiết từng ảnh xem [ai_images/prompts.txt](../ai_images/prompts.txt)).
+  - `G2` (`g2_ref_01`–`g2_ref_04` · Đêm mưa, người băng qua đường): Phố đêm mưa lớn tại Đà Nẵng, Huế, Hải Phòng, TP.HCM; người đi bộ mặc áo mưa hoặc cầm ô trong suốt băng qua vạch kẻ đường, mặt đường ướt phản chiếu đèn đường, đèn giao thông và đèn xe ô tô/xe van chờ phía trước.
+  - `G3` (`g3_ref_01`–`g3_ref_04` · Ngõ hẹp ban ngày, nhiều người và xe đỗ): Ngõ dân sinh hẹp ở Huế, Đà Nẵng, Cần Thơ, Hải Phòng; ô tô con/bán tải/minivan đỗ sát hai bên tường hoặc cửa hàng, nhiều người đi bộ mang túi đi qua lại giữa khoảng trống hẹp.
+  - `G4` (`g4_ref_01`–`g4_ref_04` · Sương mù hoặc ngược sáng): Đường đồi chè và đầu cầu trong sương mù dày (`g4_ref_01`, `g4_ref_03`), đại lộ/đường ngoại thành ngược sáng mặt trời thấp gây chói nhẹ (`g4_ref_02`, `g4_ref_04`), có xe buýt, ô tô phía trước và người đi bộ bên lề đường.
+  - `G5` (`g5_ref_01`–`g5_ref_04` · Giờ tan tầm đông đúc): Ngã tư và phố chợ giờ cao điểm tại Hà Nội, TP.HCM, Cần Thơ, Đà Nẵng; xe buýt, nhiều ô tô xếp hàng, người đi bộ trên vạch qua đường/vỉa hè và người đi xe máy đan xen nhiều lớp.
+- **Số ảnh sinh ra:** 20 (bộ 20 ảnh trong `ai_images/prompts.txt`; nếu có ảnh nháp đã loại trước đó thì cập nhật tổng số tại đây) · **Số ảnh giữ lại:** 20 (đủ 5 nhóm `G1`–`G5`, mỗi nhóm 4 ảnh `g*_ref_01.jpg`–`g*_ref_04.jpg`, kích thước `1672×941`; đã gán tổng cộng **126 box** trong `ai_images/boxes.xml`: 73 `person`, 41 `car`, 12 `bus`).
+- **Lỗi thường gặp ở ảnh AI:**
+  - **Sai nhẹ vị trí hành vi so với prompt ở ca che khuất:** Trong `g1_ref_01.jpg`, học sinh lại xuất hiện ở mép phải (phía lề đường) thay vì bước ra phía lòng đường bên trái xe buýt; trong `g1_ref_04.jpg`, xe minibus đỗ sát lề trái (ngược chiều di chuyển).
+  - **Nhòe/mất ký tự ở chi tiết nhỏ:** Một số biển số xe bị làm trơn hoặc biến dạng chữ số (`g1_ref_01.jpg`, `g1_ref_04.jpg`, `g4_ref_02.jpg`, `g4_ref_03.jpg`), một số biển hiệu cửa hàng ở xa bị méo nét chữ (`g5_ref_03.jpg`).
+  - **Chồng lấn dày đặc ở cảnh đông (`G5`):** Trong `g5_ref_01.jpg` và `g5_ref_02.jpg`, người đi bộ trên vạch qua đường hoặc nhóm chờ xe buýt đứng rất sát nhau, che khuất từng phần gây khó khăn khi tách box thủ công và dễ bỏ sót người ở xa.
+- **So với ảnh CARLA, ảnh AI hơn gì và kém gì:**
+  - **Ảnh AI hơn CARLA:**
+    1. *Độ chân thực và thời tiết thuyết phục hơn hẳn:* Thể hiện rõ hạt mưa rơi, giọt nước bám kính lái, phản chiếu ánh đèn đêm trên mặt đường ướt (`G2`), sương mù tự nhiên giảm dần theo khoảng cách và ánh nắng ngược sáng có lóa ống kính (`G4`) — khắc phục hoàn toàn tình trạng thiếu hạt mưa và lỗi mặt đường lát ô vuông ở lô CARLA.
+    2. *Bối cảnh Việt Nam sát thực tế và đúng tình huống che khuất:* Có đầy đủ ngõ hẹp, nhà ống, dây điện, cây xanh, biển hiệu tiếng Việt, xe buýt/xe khách nội địa, xe máy lưu thông xen kẽ, học sinh bước ra cạnh xe buýt (`G1`), người mặc áo mưa/cầm ô qua vạch kẻ đường (`G2`), giờ tan tầm đông đúc (`G5`) — đúng các ca mà 30 ảnh CARLA còn thiếu.
+  - **Ảnh AI kém CARLA:**
+    1. *Không có ground truth tự động và thiếu nhãn phụ:* CARLA xuất sẵn bounding box 2D chính xác theo pixel, semantic/instance mask và chỉ số `visibility` cho từng đối tượng (kể cả vật bị che hoàn toàn); trong khi ảnh AI phải gán tay toàn bộ 126 box (`ai_images/boxes.xml`), tốn công và có sai số chủ quan khi vật bị che/chồng lấn ở cảnh đông.
+    2. *Khó kiểm soát thông số camera và chuỗi frame vật lý:* Không cố định được chính xác vị trí gắn camera (`cao 1,6 m, pitch -5°, FOV 90°`), khoảng cách vật (10–12 m) hay chuỗi chuyển động liên tiếp theo thời gian để thu thập đều các mức `visibility` từ thấp đến cao.
+    3. *Rủi ro ảo giác chi tiết (hallucination):* Có thể sinh lỗi biển số, chữ viết hoặc quy tắc đỗ xe/hướng giao thông nếu không rà soát lọc ảnh thủ công.
